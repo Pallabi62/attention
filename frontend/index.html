@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Attention Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI-Based Attention Prediction</h1>
+            <p>Tracking Eye-Gaze & Context Awareness</p>
+        </header>
+
+        <main>
+            <div class="video-container">
+                <video id="webcam" autoplay playsinline></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+
+            <div class="controls">
+                <div class="context-selector">
+                    <label for="context">Current Context:</label>
+                    <select id="context">
+                        <option value="reading">Reading</option>
+                        <option value="meeting">Online Meeting</option>
+                        <option value="coding">Coding</option>
+                        <option value="watching">Watching Video</option>
+                    </select>
+                </div>
+                <button id="startBtn">Start Tracking</button>
+                <button id="stopBtn" disabled>Stop Tracking</button>
+            </div>
+
+            <div class="dashboard">
+                <div class="metric-card">
+                    <h3>Attention Score</h3>
+                    <div class="score-display">
+                        <span id="attentionScore">--</span>%
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="attentionProgress" class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <h3>Tracking Status</h3>
+                    <p id="statusText">Not Started</p>
+                    <div class="details">
+                        <p>Face Detected: <span id="faceStatus">No</span></p>
+                        <p>Looking at Screen: <span id="lookStatus">No</span></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
