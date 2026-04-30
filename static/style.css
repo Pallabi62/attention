@@ -1,0 +1,119 @@
+/* Dark Theme with Neon Purple and Blue Accents */
+:root {
+    --bg-color: #0b0c10;
+    --panel-bg: #1f2833;
+    --text-primary: #c5c6c7;
+    --accent-purple: #9d4edd;
+    --accent-blue: #45f3ff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden; /* prevent scrolling due to 3D canvas */
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+}
+
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(31, 40, 51, 0.8);
+    padding: 15px 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px var(--accent-purple);
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#status-panel h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+#attention-score {
+    color: var(--accent-purple);
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 200px;
+    height: 10px;
+    background-color: #333;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    transition: width 0.3s ease;
+}
+
+#main-content {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+}
+
+#video-container {
+    flex: 1;
+    position: relative;
+    background-color: var(--panel-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(69, 243, 255, 0.3);
+    border: 1px solid var(--accent-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror effect */
+}
+
+#output_canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    transform: scaleX(-1); /* Match webcam mirror */
+}
+
+/* Three.js Canvas container is behind everything */
+#three-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none; /* Let clicks pass through */
+}
